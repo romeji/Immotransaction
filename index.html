@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agence Immobilière Luxe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background: #fff;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #d4af37, #f5d547);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-nav {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #d4af37, #f5d547);
+            color: #333;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Hero Section with Carousel */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .hero-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .slide-1 {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(0,0,0,0.5)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23d4af37;stop-opacity:0.1"/><stop offset="100%" style="stop-color:%23333;stop-opacity:0.3"/></linearGradient></defs><rect fill="%23087e8b" width="1200" height="800"/><circle cx="200" cy="200" r="300" fill="%23d4af37" opacity="0.08"/><rect x="0" y="500" width="1200" height="300" fill="url(%23grad)"/><polygon points="0,600 300,400 600,500 900,350 1200,500 1200,800 0,800" fill="%23333" opacity="0.1"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-2 {
+            background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(212, 175, 55, 0.3)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23f5f5f5" width="1200" height="800"/><rect x="100" y="100" width="400" height="500" fill="%23d4af37" opacity="0.15" rx="10"/><rect x="600" y="150" width="400" height="450" fill="%23d4af37" opacity="0.1" rx="10"/><circle cx="300" cy="400" r="100" fill="%23d4af37" opacity="0.08"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-3 {
+            background: linear-gradient(135deg, rgba(0,0,0,0.5), rgba(212, 175, 55, 0.2)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><defs><linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23d4af37;stop-opacity:0.15"/><stop offset="100%" style="stop-color:%23000;stop-opacity:0.4"/></linearGradient></defs><rect fill="%231a1a2e" width="1200" height="800"/><circle cx="600" cy="400" r="400" fill="url(%23grad2)"/><rect x="0" y="600" width="1200" height="200" fill="%23000" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            animation: slideInUp 1s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: #d4af37;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: linear-gradient(135deg, #d4af37, #f5d547);
+            color: #333;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #333;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .title-underline {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #d4af37, #f5d547);
+            margin: 1rem auto 3rem;
+        }
+
+        /* Featured Properties */
+        .featured {
+            padding: 5rem 2rem;
+            background: #fff;
+        }
+
+        .featured-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .featured-properties {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .featured-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            height: 500px;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #d4af37, #f5d547);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: rgba(0,0,0,0.2);
+            transition: transform 0.4s;
+        }
+
+        .featured-card:hover .featured-image {
+            transform: scale(1.05);
+        }
+
+        .featured-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, transparent, rgba(0,0,0,0.9));
+            color: white;
+            padding: 3rem 2rem 2rem;
+            transform: translateY(30px);
+            transition: transform 0.3s;
+        }
+
+        .featured-card:hover .featured-info {
+            transform: translateY(0);
+        }
+
+        .featured-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .featured-location {
+            color: #d4af37;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .featured-price {
+            font-size: 2rem;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .featured-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #333, #1a1a2e);
+            color: white;
+        }
+
+        .stats-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item p {
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        /* Services */
+        .services {
+            padding: 5rem 2rem;
+            background: #f8f9fa;
+        }
+
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid #d4af37;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+        }
+
+        .stars {
+            color: #d4af37;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-text {
+            color: #666;
+            margin-bottom: 1rem;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #d4af37, #f5d547);
+            text-align: center;
+            color: #333;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: #999;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section a {
+            color: #999;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #d4af37;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #444;
+            padding-top: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .featured-properties {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-card {
+                height: 350px;
+            }
+
+            .cta-button {
+                padding: 0.9rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">🏠 Luxe Immobilier</div>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#proprietes">Propriétés</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="cta-nav">Nous Contacter</button>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <section class="hero" id="accueil">
+        <div class="hero-slide active slide-1">
+            <div class="hero-content">
+                <h1>Trouvez votre Maison de Rêve</h1>
+                <p>Découvrez nos propriétés d'exception avec des vues exceptionnelles</p>
+                <button class="cta-button">Explorer les biens</button>
+            </div>
+        </div>
+        <div class="hero-slide slide-2">
+            <div class="hero-content">
+                <h1>Luxe et Élégance</h1>
+                <p>Les plus belles demeures aux meilleurs emplacements</p>
+                <button class="cta-button">Voir nos sélections</button>
+            </div>
+        </div>
+        <div class="hero-slide slide-3">
+            <div class="hero-content">
+                <h1>Votre Nouveau Style de Vie</h1>
+                <p>Des propriétés conçues pour vos ambitions</p>
+                <button class="cta-button">Commencer la visite</button>
+            </div>
+        </div>
+        <div class="carousel-dots">
+            <div class="dot active" onclick="currentSlide(0)"></div>
+            <div class="dot" onclick="currentSlide(1)"></div>
+            <div class="dot" onclick="currentSlide(2)"></div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Propriétés Vendues</p>
+            </div>
+            <div class="stat-item">
+                <h3>25 ans</h3>
+                <p>D'Expérience</p>
+            </div>
+            <div class="stat-item">
+                <h3>10000+</h3>
+                <p>Clients Satisfaits</p>
+            </div>
+            <div class="stat-item">
+                <h3>€2.5B</h3>
+                <p>Volume de Transactions</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="featured" id="proprietes">
+        <div class="featured-grid">
+            <div>
+                <h2 class="section-title">Nos Propriétés Vedettes</h2>
+                <div class="title-underline"></div>
+                <p class="section-subtitle">Sélection exclusive de nos plus belles demeures</p>
+            </div>
+
+            <div class="featured-properties">
+                <div class="featured-card">
+                    <div class="featured-image">🏖️</div>
+                    <div class="featured-info">
+                        <div class="featured-title">Villa Côte d'Azur</div>
+                        <div class="featured-location">📍 Cannes, France</div>
+                        <div class="featured-price">2,500,000 €</div>
+                        <div class="featured-features">
+                            <div>🛏️ 5 Chambres</div>
+                            <div>📐 350 m²</div>
+                            <div>🏊 Piscine</div>
+                            <div>⛱️ Plage privée</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="featured-card">
+                    <div class="featured-image">🌃</div>
+                    <div class="featured-info">
+                        <div class="featured-title">Penthouse Paris 8e</div>
+                        <div class="featured-location">📍 Paris, France</div>
+                        <div class="featured-price">1,800,000 €</div>
+                        <div class="featured-features">
+                            <div>🛏️ 4 Chambres</div>
+                            <div>📐 280 m²</div>
+                            <div>🎡 Vue panoramique</div>
+                            <div>🏙️ Centre-ville</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="featured-card">
+                    <div class="featured-image">🏰</div>
+                    <div class="featured-info">
+                        <div class="featured-title">Château Lyon</div>
+                        <div class="featured-location">📍 Lyon, France</div>
+                        <div class="featured-price">3,500,000 €</div>
+                        <div class="featured-features">
+                            <div>🛏️ 8 Chambres</div>
+                            <div>📐 600 m²</div>
+                            <div>🌳 Parc 2 ha</div>
+                            <div>🎭 Historique</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div>
+            <h2 class="section-title">Nos Services Premium</h2>
+            <div class="title-underline"></div>
+            <p class="section-subtitle">Une approche personnalisée pour chaque client</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>Recherche Personnalisée</h3>
+                <p>Nos experts trouvent la propriété idéale adaptée à vos besoins spécifiques et votre budget.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>Gestion Administrative</h3>
+                <p>Nous gérons l'intégralité de la paperasse et des aspects légaux pour une transaction sereine.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">💰</div>
+                <h3>Conseil Financier</h3>
+                <p>Assistance complète pour organiser votre financement et optimiser votre investissement.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🏗️</div>
+                <h3>Rénovation & Design</h3>
+                <p>Services de rénovation haut de gamme et aménagement intérieur sur mesure.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>Conseil Juridique</h3>
+                <p>Protection complète de vos intérêts avec expertise juridique reconnue.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Évaluation Précise</h3>
+                <p>Évaluation détaillée et audit complet de toute propriété par nos experts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="avis">
+        <div class="testimonials-container">
+            <h2 class="section-title">Témoignages de nos Clients</h2>
+            <div class="title-underline"></div>
+            <p class="section-subtitle">Découvrez pourquoi nos clients nous font confiance</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"Service exceptionnel ! L'équipe a déniché la villa de mes rêves en seulement 3 semaines. Très professionnel et attentif."</div>
+                    <div class="testimonial-author">Jean Dupont</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"Une équipe dynamique et réactive. Ils ont géré toutes les complexités juridiques sans stress. Vraiment recommandé !"</div>
+                    <div class="testimonial-author">Marie Martin</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <div class="testimonial-text">"Meilleure agence de la région. Transparents, honnêtes et avec une vraie passion pour l'immobilier. Merci !"</div>
+                    <div class="testimonial-author">Pierre Bernard</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <h2>Prêt à trouver votre propriété de rêve ?</h2>
+        <p>Nos conseillers experts sont disponibles pour vous guider dans votre projet immobilier</p>
+        <button class="cta-button" style="background: white; color: #d4af37; box-shadow: 0 5px 20px rgba(0,0,0,0.2);">Prendre Rendez-vous</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>À Propos</h4>
+                <a href="#">Qui sommes-nous</a>
+                <a href="#">Notre équipe</a>
+                <a href="#">Nos valeurs</a>
+                <a href="#">Histoire</a>
+            </div>
+            <div class="footer-section">
+                <h4>Services</h4>
+                <a href="#">Achat/Vente</a>
+                <a href="#">Location</a>
+                <a href="#">Investissement</a>
+                <a href="#">Conseil</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <a href="#">📞 +33 1 23 45 67 89</a>
+                <a href="#">📧 contact@luxeimmobilier.fr</a>
+                <a href="#">📍 Paris, Lyon, Cannes</a>
+            </div>
+            <div class="footer-section">
+                <h4>Suivez-nous</h4>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">YouTube</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Luxe Immobilier. Tous droits réservés. Politique de confidentialité</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function currentSlide(n) {
+            showSlide(currentSlideIndex = n);
+        }
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+            slides[n].classList.add('active');
+            dots[n].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlideIndex = (currentSlideIndex + 1) % slides.length);
+        }
+
+        setInterval(nextSlide, 6000);
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
